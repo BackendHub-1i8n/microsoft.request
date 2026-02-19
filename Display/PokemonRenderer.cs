@@ -1,7 +1,5 @@
 ﻿using microsoft.request.Models;
 using microsoft.request.Types;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.Processing;
 using Spectre.Console;
 using Spectre.Console.Rendering;
 using Color = Spectre.Console.Color;
@@ -18,6 +16,178 @@ public sealed class PokemonRenderer
     private const string Pink    = "#ff2d78";
     private const string Green   = "#00ff9f";
     private const string Dim     = "#9292F6";
+    
+    public void RenderWelcome()
+    {
+        AnsiConsole.Clear();
+
+        // ── Columna izquierda: Logo + subtítulo ───────────────────────────────
+        var logo = new[]
+        {
+            @"██████╗  ██████╗ ██╗  ██╗███████╗██████╗ ███████╗██╗  ██╗",
+            @"██╔══██╗██╔═══██╗██║ ██╔╝██╔════╝██╔══██╗██╔════╝╚██╗██╔╝",
+            @"██████╔╝██║   ██║█████╔╝ █████╗  ██║  ██║█████╗   ╚███╔╝ ",
+            @"██╔═══╝ ██║   ██║██╔═██╗ ██╔══╝  ██║  ██║██╔══╝   ██╔██╗ ",
+            @"██║     ╚██████╔╝██║  ██╗███████╗██████╔╝███████╗██╔╝ ██╗",
+            @"╚═╝      ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═════╝ ╚══════╝╚═╝  ╚═╝",
+            @"                                  ",
+            @"██████╗  █████╗  ██████╗",
+            @"██╔══██╗██╔══██╗██╔════╝",
+            @"██║  ██║███████║██║  ███╗",
+            @"██║  ██║██╔══██║██║   ██║",
+            @"██████╔╝██║  ██║╚██████╔╝",
+            @"╚═════╝ ╚═╝  ╚═╝ ╚═════╝ ",
+        };
+
+        var logoLines = logo.Select((line, i) =>
+        {
+            float t   = (float)i / (logo.Length - 1);
+            var   hex = InterpolateHex(Cyan, Purple, t);
+            return $"[bold {hex}]{Markup.Escape(line)}[/]";
+        });
+
+        var subtitle = BuildGradientText("◈  TERMINAL POKÉDEX  v1.0  ◈", Magenta, Yellow);
+
+        // Logo + regla + subtítulo apilados verticalmente
+        var leftLayout = new Table()
+            .HideHeaders()
+            .Border(TableBorder.None)
+            .AddColumn(new TableColumn("").Centered());
+
+        leftLayout.AddRow(new Markup(string.Join("\n", logoLines)));
+        leftLayout.AddRow(new Rule() { Style = Style.Parse(Dim) });
+        leftLayout.AddRow(new Markup(subtitle).Centered());
+        leftLayout.AddRow(new Markup($"[{Dim}]Powered by PokéAPI · .NET 8[/]").Centered());
+
+        var leftPanel = new Panel(new Padder(leftLayout, new Padding(1, 1)))
+        {
+            Border      = BoxBorder.Heavy,
+            BorderStyle = new Style(Color.FromHex(Cyan)),
+            Header      = new PanelHeader(
+                $"[bold {Yellow}] ◈ POKÉDEX CLI ◈ [/]",
+                Justify.Center
+            ),
+        };
+
+        // ── Columna derecha: Comandos + Ejemplos ──────────────────────────────
+        var commandsTable = new Table()
+            .Border(TableBorder.Rounded)
+            .BorderStyle(new Style(Color.FromHex(Purple)))
+            .AddColumn(new TableColumn(BuildGradientText("COMMAND", Cyan, Purple)).Centered())
+            .AddColumn(new TableColumn(BuildGradientText("ARGS", Purple, Magenta)).Centered())
+            .AddColumn(new TableColumn(BuildGradientText("DESCRIPTION", Magenta, Pink)).Centered());
+
+        commandsTable.AddRow(
+            $"[bold {Green}]get[/]",
+            $"[{Yellow}]<name|id>[/]",
+            $"[{Dim}]Full Pokémon profile[/]"
+        );
+        commandsTable.AddRow(
+            $"[bold {Green}]moves[/]",
+            $"[{Yellow}]<name|id>[/]",
+            $"[{Dim}]Moveset (first 20)[/]"
+        );
+        commandsTable.AddRow(
+            $"[bold {Green}]search[/]",
+            $"[{Yellow}]--limit <n> --offset <n>[/]",
+            $"[{Dim}]Browse the database[/]"
+        );
+
+        var examples = new[]
+        {
+            ($"[bold {Green}]get[/]",    $"[{Yellow}]pikachu[/]",    $"[{Dim}]View Pikachu's stats[/]"),
+            ($"[bold {Green}]get[/]",    $"[{Yellow}]150[/]",        $"[{Dim}]View Mewtwo by ID[/]"),
+            ($"[bold {Green}]moves[/]",  $"[{Yellow}]charizard[/]",  $"[{Dim}]Charizard's moveset[/]"),
+            ($"[bold {Green}]search[/]", $"[{Yellow}]--limit 10[/]", $"[{Dim}]First 10 Pokémon[/]"),
+        };
+
+        var examplesTable = new Table()
+            .Border(TableBorder.Minimal)
+            .BorderStyle(new Style(Color.FromHex(Dim)))
+            .AddColumn(new TableColumn($"[{Dim}]CMD[/]"))
+            .AddColumn(new TableColumn($"[{Dim}]ARG[/]"))
+            .AddColumn(new TableColumn($"[{Dim}]RESULT[/]"));
+
+        foreach (var (cmd, arg, desc) in examples)
+            examplesTable.AddRow(
+                new Markup($"[{Dim}]$[/] [bold {Cyan}]dotnet run --[/] {cmd}"),
+                new Markup(arg),
+                new Markup(desc)
+            );
+
+        // Comandos + ejemplos apilados verticalmente en el lado derecho
+        var rightLayout = new Table()
+            .HideHeaders()
+            .Border(TableBorder.None)
+            .AddColumn(new TableColumn(""));
+
+        rightLayout.AddRow(
+            new Panel(commandsTable)
+            {
+                Border      = BoxBorder.Heavy,
+                BorderStyle = new Style(Color.FromHex(Purple)),
+                Header      = new PanelHeader(
+                    $"[bold {Yellow}] ⚡ AVAILABLE COMMANDS ⚡ [/]",
+                    Justify.Center
+                ),
+                Padding = new Padding(1, 0),
+            }
+        );
+
+        rightLayout.AddRow(
+            new Panel(examplesTable)
+            {
+                Border      = BoxBorder.Rounded,
+                BorderStyle = new Style(Color.FromHex(Dim)),
+                Header      = new PanelHeader(
+                    $"[{Dim}] USAGE EXAMPLES [/]",
+                    Justify.Center
+                ),
+                Padding = new Padding(1, 0),
+            }
+        );
+
+        var rightPanel = new Panel(new Padder(rightLayout, new Padding(1, 0)))
+        {
+            Border      = BoxBorder.Heavy,
+            BorderStyle = new Style(Color.FromHex(Magenta)),
+            Header      = new PanelHeader(
+                $"[bold {Magenta}] COMMAND CENTER [/]",
+                Justify.Center
+            ),
+        };
+
+        // ── Grid de dos columnas ──────────────────────────────────────────────
+        var grid = new Grid()
+            .AddColumn(new GridColumn().PadRight(1))   // izquierda — logo
+            .AddColumn(new GridColumn().PadLeft(1));   // derecha  — comandos
+
+        grid.AddRow(leftPanel, rightPanel);
+
+        AnsiConsole.Write(
+            new Panel(new Padder(grid, new Padding(1, 1)))
+            {
+                Border      = BoxBorder.Double,
+                BorderStyle = new Style(Color.FromHex(Purple)),
+                Header      = new PanelHeader(
+                    BuildGradientText("  ◈  WELCOME TO POKÉDEX CLI  ◈  ", Cyan, Magenta),
+                    Justify.Center
+                ),
+            }
+        );
+
+        AnsiConsole.WriteLine();
+    }
+
+    private static string InterpolateHex(string fromHex, string toHex, float t)
+    {
+        var (r1, g1, b1) = ParseHex(fromHex);
+        var (r2, g2, b2) = ParseHex(toHex);
+        int r = (int)(r1 + (r2 - r1) * t);
+        int g = (int)(g1 + (g2 - g1) * t);
+        int b = (int)(b1 + (b2 - b1) * t);
+        return $"#{r:X2}{g:X2}{b:X2}";
+    }
 
     public void RenderPokemon(Pokemon pokemon, IPokemonService service )
     {
