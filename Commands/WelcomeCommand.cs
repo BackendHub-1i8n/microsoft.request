@@ -3,7 +3,7 @@ using Spectre.Console.Cli;
 
 namespace microsoft.request.Commands;
 
-public class GetSayCommand(PokemonRenderer renderer) : AsyncCommand<GetSayCommand.Settings>
+public class WelcomeCommand(PokemonRenderer renderer) : AsyncCommand<WelcomeCommand.Settings>
 {
     public class Settings : CommandSettings
     {

@@ -12,9 +12,9 @@ var app = new CommandApp(registrar);
 app.Configure(config =>
 {
     config.SetApplicationName("PokemonCli");
-    config.AddCommand<GetSayCommand>("getSay")
-        .WithDescription("Gets a message from the pokemon.")
-        .WithExample("getSay");
+    config.AddCommand<WelcomeCommand>("welcome")
+        .WithDescription("Displays the welcome screen with available commands.")
+        .WithExample("welcome");
     config.AddCommand<GetPokemonCommand>("get")
         .WithDescription("Gets a pokemon for the specified pokemon.")
         .WithExample("get", "pikachu");
