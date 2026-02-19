@@ -1,6 +1,6 @@
 ﻿# ⚡ Pokemon CLI DataBank
 
-<img src="img.png" alt="Pokemon CLI DataBank" width="100%" style="border-radius: 8px; margin-top: 16px; height: 40vh;">
+<img src="img.webp" alt="Pokemon CLI DataBank" width="100%" style="border-radius: 8px; margin-top: 16px; height: 40vh;">
 
 Una potente y visualmente atractiva interfaz de línea de comandos (CLI) construida en **C#** y **.NET**. Esta herramienta permite a los usuarios consultar y explorar datos de la [PokeAPI](https://pokeapi.co/) directamente desde la terminal, presentando la información a través de una interfaz de estilo *Cyberpunk/Futurista* de alta fidelidad.
 
