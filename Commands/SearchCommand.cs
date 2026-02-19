@@ -6,9 +6,9 @@ using Spectre.Console.Cli;
 
 namespace microsoft.request.Commands;
 
-public abstract class SearchCommand(IPokemonService service, PokemonRenderer renderer): AsyncCommand<SearchCommand.Settings>
+public class SearchCommand(IPokemonService service, PokemonRenderer renderer): AsyncCommand<SearchCommand.Settings>
 {
-    public abstract class Settings: CommandSettings
+    public class Settings: CommandSettings
     {
         [CommandOption("-l|--limit <limit>")]
         [DefaultValue(20)]

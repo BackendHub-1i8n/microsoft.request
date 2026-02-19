@@ -1,15 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using microsoft.request.Commands;
-using microsoft.request.Display;
 using microsoft.request.Infrastructure;
-using microsoft.request.Services;
-using microsoft.request.Types;
 using Spectre.Console.Cli;
 
 var services = new ServiceCollection();
-//services.AddPokemonCli();
-services.AddScoped<IPokemonService, PokemonService>();
-services.AddSingleton<PokemonRenderer>();
+services.AddPokemonCli();
 
 var registrar = new TypeRegistrar(services);
 var app = new CommandApp(registrar);

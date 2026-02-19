@@ -59,6 +59,10 @@
             "Spectre.Console.Cli": {
               "target": "Package",
               "version": "[0.53.1, )"
+            },
+            "Spectre.Console.ImageSharp": {
+              "target": "Package",
+              "version": "[0.54.0, )"
             }
           },
           "imports": [

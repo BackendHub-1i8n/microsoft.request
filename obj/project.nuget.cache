@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "xutosCnb3eM=",
+  "dgSpecHash": "UFF2TrKpyMs=",
   "success": true,
   "projectFilePath": "C:\\Users\\MSI CYBORG 14\\profile\\programing\\C#\\microsoft.request\\microsoft.request.csproj",
   "expectedPackageFiles": [
@@ -17,8 +17,10 @@
     "C:\\Users\\MSI CYBORG 14\\.nuget\\packages\\microsoft.extensions.options\\10.0.3\\microsoft.extensions.options.10.0.3.nupkg.sha512",
     "C:\\Users\\MSI CYBORG 14\\.nuget\\packages\\microsoft.extensions.options.configurationextensions\\10.0.3\\microsoft.extensions.options.configurationextensions.10.0.3.nupkg.sha512",
     "C:\\Users\\MSI CYBORG 14\\.nuget\\packages\\microsoft.extensions.primitives\\10.0.3\\microsoft.extensions.primitives.10.0.3.nupkg.sha512",
+    "C:\\Users\\MSI CYBORG 14\\.nuget\\packages\\sixlabors.imagesharp\\3.1.12\\sixlabors.imagesharp.3.1.12.nupkg.sha512",
     "C:\\Users\\MSI CYBORG 14\\.nuget\\packages\\spectre.console\\0.54.0\\spectre.console.0.54.0.nupkg.sha512",
-    "C:\\Users\\MSI CYBORG 14\\.nuget\\packages\\spectre.console.cli\\0.53.1\\spectre.console.cli.0.53.1.nupkg.sha512"
+    "C:\\Users\\MSI CYBORG 14\\.nuget\\packages\\spectre.console.cli\\0.53.1\\spectre.console.cli.0.53.1.nupkg.sha512",
+    "C:\\Users\\MSI CYBORG 14\\.nuget\\packages\\spectre.console.imagesharp\\0.54.0\\spectre.console.imagesharp.0.54.0.nupkg.sha512"
   ],
   "logs": []
 }

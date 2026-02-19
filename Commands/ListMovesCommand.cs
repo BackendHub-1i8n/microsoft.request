@@ -6,9 +6,9 @@ using Spectre.Console.Cli;
 
 namespace microsoft.request.Commands;
 
-public abstract class ListMovesCommand(IPokemonService service, PokemonRenderer renderer): AsyncCommand<ListMovesCommand.Settings>
+public class ListMovesCommand(IPokemonService service, PokemonRenderer renderer): AsyncCommand<ListMovesCommand.Settings>
 {
-    public abstract class Settings : CommandSettings
+    public class Settings : CommandSettings
     {
         [CommandArgument(0, "<name|id>")]
         [Description("Name or Id of the pokemon")]

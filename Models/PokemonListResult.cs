@@ -1,10 +1,10 @@
 ﻿namespace microsoft.request.Models;
 
-public abstract record PokemonListResult(
+public record PokemonListResult(
     int Count,
     string? Next,
     string? Previous,
     List<PokemonListItem> Results
 );
 
-public abstract record PokemonListItem(string Name, string Url);
+public record PokemonListItem(string Name, string Url);

@@ -6,11 +6,11 @@ using Spectre.Console.Cli;
 
 namespace microsoft.request.Commands;
 
-public abstract class GetPokemonCommand(IPokemonService service, PokemonRenderer pokemonRenderer)
+public class GetPokemonCommand(IPokemonService service, PokemonRenderer pokemonRenderer)
     : AsyncCommand<GetPokemonCommand.Settings>
 {
 
-    public abstract class Settings : CommandSettings
+    public class Settings : CommandSettings
     {
         [CommandArgument(0, "<name|id>")]
         [Description("The name of the pokemon.")]
@@ -32,7 +32,7 @@ public abstract class GetPokemonCommand(IPokemonService service, PokemonRenderer
             pokemonRenderer.RenderError($"Pokemon with name or id '{settings.NameOrId}' not found.");
             return -1;
         }
-        pokemonRenderer.RenderPokemon(pokemon);
+        pokemonRenderer.RenderPokemon(pokemon, service);
         return 0;
     }
 }

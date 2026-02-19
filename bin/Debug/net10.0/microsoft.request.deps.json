@@ -11,7 +11,8 @@
           "Microsoft.Extensions.DependencyInjection": "10.0.3",
           "Microsoft.Extensions.Http": "10.0.3",
           "Spectre.Console": "0.54.0",
-          "Spectre.Console.Cli": "0.53.1"
+          "Spectre.Console.Cli": "0.53.1",
+          "Spectre.Console.ImageSharp": "0.54.0"
         },
         "runtime": {
           "microsoft.request.dll": {}
@@ -171,6 +172,14 @@
           }
         }
       },
+      "SixLabors.ImageSharp/3.1.12": {
+        "runtime": {
+          "lib/net6.0/SixLabors.ImageSharp.dll": {
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.1.12.0"
+          }
+        }
+      },
       "Spectre.Console/0.54.0": {
         "runtime": {
           "lib/net10.0/Spectre.Console.dll": {
@@ -219,6 +228,18 @@
           },
           "lib/net9.0/zh-Hans/Spectre.Console.Cli.resources.dll": {
             "locale": "zh-Hans"
+          }
+        }
+      },
+      "Spectre.Console.ImageSharp/0.54.0": {
+        "dependencies": {
+          "SixLabors.ImageSharp": "3.1.12",
+          "Spectre.Console": "0.54.0"
+        },
+        "runtime": {
+          "lib/net10.0/Spectre.Console.ImageSharp.dll": {
+            "assemblyVersion": "0.0.0.0",
+            "fileVersion": "0.54.0.0"
           }
         }
       }
@@ -321,6 +342,13 @@
       "path": "microsoft.extensions.primitives/10.0.3",
       "hashPath": "microsoft.extensions.primitives.10.0.3.nupkg.sha512"
     },
+    "SixLabors.ImageSharp/3.1.12": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-iAg6zifihXEFS/t7fiHhZBGAdCp3FavsF4i2ZIDp0JfeYeDVzvmlbY1CNhhIKimaIzrzSi5M/NBFcWvZT2rB/A==",
+      "path": "sixlabors.imagesharp/3.1.12",
+      "hashPath": "sixlabors.imagesharp.3.1.12.nupkg.sha512"
+    },
     "Spectre.Console/0.54.0": {
       "type": "package",
       "serviceable": true,
@@ -334,6 +362,13 @@
       "sha512": "sha512-y//7ZZ0shhvgXzoJXJzMaLGA4dPem8qCbkyv9khfE8NQDlH4hPVsHOHYoz6uzAwiTX9Yd7OnX3wNOX/wRfPUOg==",
       "path": "spectre.console.cli/0.53.1",
       "hashPath": "spectre.console.cli.0.53.1.nupkg.sha512"
+    },
+    "Spectre.Console.ImageSharp/0.54.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-GiYKGrcxjMyZE0E/Vn/sI799sTDBpsZecsBwu8TccymLxuZHsVPpVwjRGddOUPK2WWONB/aJWdevTRtfNy4a5g==",
+      "path": "spectre.console.imagesharp/0.54.0",
+      "hashPath": "spectre.console.imagesharp.0.54.0.nupkg.sha512"
     }
   }
 }

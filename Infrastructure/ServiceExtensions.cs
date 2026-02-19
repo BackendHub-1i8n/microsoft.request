@@ -13,6 +13,7 @@ public static class ServiceExtensions
         {
             client.BaseAddress = new Uri("https://pokeapi.co/api/v2/");
             client.DefaultRequestHeaders.Add("Accept", "application/json");
+            client.DefaultRequestHeaders.Add("User-Agent", "PokemonCli");
         });
 
         services.AddScoped<IPokemonService, PokemonService>();

@@ -13,18 +13,18 @@ public record Pokemon(
     IReadOnlyList<PokemonType> Types,
     IReadOnlyList<PokemonAbility> Abilities);
 
-public abstract record PokemonForm(
+public record PokemonForm(
     string Name,
     string Url
 );
 
-public abstract record PokemonMove(MoveInfo Move);
-public abstract record MoveInfo(
+public record PokemonMove(MoveInfo Move);
+public record MoveInfo(
     string Name,
     string Url
 );
 
-public abstract record PokemonSprites(
+public record PokemonSprites(
     string FrontDefault,
     string FrontShiny,
     string FrontFemale,
@@ -35,26 +35,26 @@ public abstract record PokemonSprites(
     string BackShinyFemale
 );
 
-public abstract record PokemonStat(
+public record PokemonStat(
     int BaseStat,
     int Effort,
     StatInfo Stat
 );
 
-public abstract record StatInfo(
+public record StatInfo(
     string Name,
     string Url
 );
 
-public abstract record PokemonType(
+public  record PokemonType(
     int Slot,
     TypeInfo Type
 );
 
-public abstract record TypeInfo(
+public record TypeInfo(
     string Name,
     string Url
 );
 
-public abstract record PokemonAbility(bool IsHidden, AbilityInfo Ability);
-public abstract record AbilityInfo(string Name);
+public record PokemonAbility(bool IsHidden, AbilityInfo Ability);
+public record AbilityInfo(string Name);

@@ -260,6 +260,22 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
+      "SixLabors.ImageSharp/3.1.12": {
+        "type": "package",
+        "compile": {
+          "lib/net6.0/SixLabors.ImageSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net6.0/SixLabors.ImageSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "build/_._": {}
+        }
+      },
       "Spectre.Console/0.54.0": {
         "type": "package",
         "compile": {
@@ -318,6 +334,23 @@
           },
           "lib/net9.0/zh-Hans/Spectre.Console.Cli.resources.dll": {
             "locale": "zh-Hans"
+          }
+        }
+      },
+      "Spectre.Console.ImageSharp/0.54.0": {
+        "type": "package",
+        "dependencies": {
+          "SixLabors.ImageSharp": "3.1.12",
+          "Spectre.Console": "0.54.0"
+        },
+        "compile": {
+          "lib/net10.0/Spectre.Console.ImageSharp.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Spectre.Console.ImageSharp.dll": {
+            "related": ".xml"
           }
         }
       }
@@ -776,6 +809,22 @@
         "useSharedDesignerContext.txt"
       ]
     },
+    "SixLabors.ImageSharp/3.1.12": {
+      "sha512": "iAg6zifihXEFS/t7fiHhZBGAdCp3FavsF4i2ZIDp0JfeYeDVzvmlbY1CNhhIKimaIzrzSi5M/NBFcWvZT2rB/A==",
+      "type": "package",
+      "path": "sixlabors.imagesharp/3.1.12",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "LICENSE",
+        "build/SixLabors.ImageSharp.props",
+        "lib/net6.0/SixLabors.ImageSharp.dll",
+        "lib/net6.0/SixLabors.ImageSharp.xml",
+        "sixlabors.imagesharp.128.png",
+        "sixlabors.imagesharp.3.1.12.nupkg.sha512",
+        "sixlabors.imagesharp.nuspec"
+      ]
+    },
     "Spectre.Console/0.54.0": {
       "sha512": "StDXCFayfy0yB1xzUHT2tgEpV1/HFTiS4JgsAQS49EYTfMixSwwucaQs/bIOCwXjWwIQTMuxjUIxcB5XsJkFJA==",
       "type": "package",
@@ -845,6 +894,25 @@
         "spectre.console.cli.0.53.1.nupkg.sha512",
         "spectre.console.cli.nuspec"
       ]
+    },
+    "Spectre.Console.ImageSharp/0.54.0": {
+      "sha512": "GiYKGrcxjMyZE0E/Vn/sI799sTDBpsZecsBwu8TccymLxuZHsVPpVwjRGddOUPK2WWONB/aJWdevTRtfNy4a5g==",
+      "type": "package",
+      "path": "spectre.console.imagesharp/0.54.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "lib/net10.0/Spectre.Console.ImageSharp.dll",
+        "lib/net10.0/Spectre.Console.ImageSharp.xml",
+        "lib/net8.0/Spectre.Console.ImageSharp.dll",
+        "lib/net8.0/Spectre.Console.ImageSharp.xml",
+        "lib/net9.0/Spectre.Console.ImageSharp.dll",
+        "lib/net9.0/Spectre.Console.ImageSharp.xml",
+        "logo.png",
+        "spectre.console.imagesharp.0.54.0.nupkg.sha512",
+        "spectre.console.imagesharp.nuspec"
+      ]
     }
   },
   "projectFileDependencyGroups": {
@@ -852,7 +920,8 @@
       "Microsoft.Extensions.DependencyInjection >= 10.0.3",
       "Microsoft.Extensions.Http >= 10.0.3",
       "Spectre.Console >= 0.54.0",
-      "Spectre.Console.Cli >= 0.53.1"
+      "Spectre.Console.Cli >= 0.53.1",
+      "Spectre.Console.ImageSharp >= 0.54.0"
     ]
   },
   "packageFolders": {
@@ -913,6 +982,10 @@
           "Spectre.Console.Cli": {
             "target": "Package",
             "version": "[0.53.1, )"
+          },
+          "Spectre.Console.ImageSharp": {
+            "target": "Package",
+            "version": "[0.54.0, )"
           }
         },
         "imports": [
